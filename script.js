@@ -1,59 +1,125 @@
-/* =========================================
+﻿/* =========================================
    Portfolio — JavaScript
-   Ashish Kumar Pal
+   Ashish Kumar Pal — AI Engineer & Competitive Programmer
    ========================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ──────────── Navbar Scroll Effect ────────────
+    // ──────────── Scroll Progress & Navbar Scroll Effect ────────────
+    const scrollProgress = document.getElementById('scroll-progress');
     const navbar = document.getElementById('navbar');
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('.section, .hero');
 
-    window.addEventListener('scroll', () => {
-        // Shrink navbar on scroll
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+    function handleScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgress && docHeight > 0) {
+            const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            scrollProgress.style.width = `${pct}%`;
         }
 
-        // Active nav link highlighting
+        if (navbar) {
+            navbar.classList.toggle('scrolled', scrollTop > 50);
+        }
+
         let current = '';
         sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            if (window.scrollY >= sectionTop) {
+            const sectionTop = section.offsetTop - 130;
+            if (scrollTop >= sectionTop) {
                 current = section.getAttribute('id');
             }
         });
+
         navLinks.forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('href') === `#${current}`) {
                 link.classList.add('active');
             }
         });
-    });
+    }
+
+    window.addEventListener('scroll', handleScrollUI, { passive: true });
+    handleScrollUI();
 
     // ──────────── Mobile Navigation Toggle ────────────
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-links');
 
-    if (navToggle) {
+    if (navToggle && navMenu) {
+        function closeMobileNav() {
+            navToggle.classList.remove('active');
+            navMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
         navToggle.addEventListener('click', () => {
-            navToggle.classList.toggle('active');
-            navMenu.classList.toggle('open');
+            const isOpen = navMenu.classList.toggle('open');
+            navToggle.classList.toggle('active', isOpen);
+            navToggle.setAttribute('aria-expanded', String(isOpen));
         });
 
-        // Close menu on link click
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navToggle.classList.remove('active');
-                navMenu.classList.remove('open');
-            });
+            link.addEventListener('click', closeMobileNav);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+                closeMobileNav();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                closeMobileNav();
+            }
         });
     }
 
-    // ──────────── Stat Counter Animation ────────────
+    // ──────────── Hero Role Typewriter ────────────
+    const roleTypedEl = document.getElementById('role-typed');
+    if (roleTypedEl) {
+        const phrases = [
+            'Building Local AI Agents & Agentic RAG Systems',
+            'Solving 400+ LeetCode & Codeforces Contest Problems',
+            'B.Tech AI & ML @ Sharda University (9.34 CGPA)',
+            'Engineering Framework-Free Tool Calling in Python'
+        ];
+        let phraseIdx = 0;
+        let charIdx = phrases[0].length;
+        let isDeleting = false;
+
+        function tickRole() {
+            const currentPhrase = phrases[phraseIdx];
+            if (isDeleting) {
+                charIdx--;
+                roleTypedEl.textContent = currentPhrase.slice(0, charIdx);
+                if (charIdx === 0) {
+                    isDeleting = false;
+                    phraseIdx = (phraseIdx + 1) % phrases.length;
+                    setTimeout(tickRole, 320);
+                    return;
+                }
+                setTimeout(tickRole, 26);
+            } else {
+                charIdx++;
+                roleTypedEl.textContent = currentPhrase.slice(0, charIdx);
+                if (charIdx === currentPhrase.length) {
+                    isDeleting = true;
+                    setTimeout(tickRole, 2100);
+                    return;
+                }
+                setTimeout(tickRole, 45);
+            }
+        }
+
+        setTimeout(() => {
+            isDeleting = true;
+            tickRole();
+        }, 1800);
+    }
+
+    // ──────────── Stat Counter Animation (supports decimals) ────────────
     const statNumbers = document.querySelectorAll('.stat-number');
     let statsAnimated = false;
 
@@ -66,18 +132,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rect.top < window.innerHeight && rect.bottom > 0) {
             statsAnimated = true;
             statNumbers.forEach(num => {
-                const target = parseInt(num.getAttribute('data-target'));
-                const duration = 1500;
+                const target = parseFloat(num.getAttribute('data-target'));
+                const decimals = parseInt(num.getAttribute('data-decimals') || '0', 10);
+                const duration = 1400;
                 const start = performance.now();
 
                 function update(currentTime) {
                     const elapsed = currentTime - start;
                     const progress = Math.min(elapsed / duration, 1);
-                    // Ease-out cubic
                     const eased = 1 - Math.pow(1 - progress, 3);
-                    num.textContent = Math.round(target * eased);
+                    const value = target * eased;
+                    num.textContent = decimals > 0 ? value.toFixed(decimals) : Math.round(value);
                     if (progress < 1) {
                         requestAnimationFrame(update);
+                    } else {
+                        num.textContent = decimals > 0 ? target.toFixed(decimals) : target;
                     }
                 }
                 requestAnimationFrame(update);
@@ -85,49 +154,217 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    window.addEventListener('scroll', animateStats);
-    animateStats(); // Check on load
+    window.addEventListener('scroll', animateStats, { passive: true });
+    animateStats();
 
-    // ──────────── Skill Bar Animation ────────────
+    // ──────────── Skill Bar & Scroll Reveal (IntersectionObserver) ────────────
     const skillFills = document.querySelectorAll('.skill-fill');
+    const revealTargets = document.querySelectorAll(
+        '.section-header, .about-text, .about-cards, .achievements-board, .lab-notebook, .skill-card, .project-filters, .project-card, .cp-event-banner, .exp-card, .blog-tabs, .blog-card, .contact-form-wrapper, .contact-sidebar, .ttt-intro, .ttt-game-area, .ttt-sidebar'
+    );
+    revealTargets.forEach(el => el.classList.add('reveal'));
 
-    function animateSkillBars() {
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+
+        revealTargets.forEach(el => revealObserver.observe(el));
+
+        const skillObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    bar.style.width = `${bar.getAttribute('data-width')}%`;
+                    observer.unobserve(bar);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        skillFills.forEach(bar => skillObserver.observe(bar));
+    } else {
+        revealTargets.forEach(el => el.classList.add('visible'));
         skillFills.forEach(bar => {
-            const rect = bar.getBoundingClientRect();
-            if (rect.top < window.innerHeight - 50) {
-                const width = bar.getAttribute('data-width');
-                bar.style.width = `${width}%`;
-            }
+            bar.style.width = `${bar.getAttribute('data-width')}%`;
         });
     }
 
-    window.addEventListener('scroll', animateSkillBars);
+    // ──────────── Interactive AI Agent & CP Lab Bench ────────────
+    (function initEngineeringLab() {
+        const pipelineEl = document.getElementById('lab-pipeline');
+        const terminalEl = document.getElementById('lab-terminal');
+        const specEl = document.getElementById('lab-spec');
+        const repoLinkEl = document.getElementById('lab-repo-link');
+        const tabBtns = document.querySelectorAll('.lab-tab');
+        const replayBtn = document.getElementById('lab-replay');
 
-    // ──────────── Scroll Reveal Animation ────────────
-    function addRevealClasses() {
-        const revealTargets = document.querySelectorAll(
-            '.section-header, .about-text, .about-cards, .skill-card, .exp-card, .contact-card, .contact-subtitle, .project-card, .project-filters, .contact-form-wrapper, .contact-sidebar, .ttt-intro, .ttt-game-area, .ttt-sidebar'
-        );
-        revealTargets.forEach(el => el.classList.add('reveal'));
-    }
-    addRevealClasses();
+        if (!pipelineEl || !terminalEl) return;
 
-    function handleReveal() {
-        const reveals = document.querySelectorAll('.reveal');
-        reveals.forEach((el, index) => {
-            const rect = el.getBoundingClientRect();
-            const isVisible = rect.top < window.innerHeight - 80;
-            if (isVisible) {
-                // Stagger animation for sibling cards
-                setTimeout(() => {
-                    el.classList.add('visible');
-                }, index * 60);
+        const scenarios = {
+            agent: {
+                spec: 'Stack: Python · Qwen3 4B (Ollama) · OpenAI Python SDK · JSON Schema · Disk Memory',
+                repoText: 'Inspect ADVANCED-AI-AGENT on GitHub →',
+                repoUrl: 'https://github.com/jipal5212-wq/ADVANCED-AI-AGENT',
+                steps: [
+                    'Load Disk Memory',
+                    'Stream Model Tokens',
+                    'Reassemble Tool Call',
+                    'Execute Bounded Loop',
+                    'Persist & Respond'
+                ],
+                traces: [
+                    { step: 0, tag: 'SYS', cls: 'sys', text: 'Loaded 6 turns from ./memory/session_history.json (Ctrl+C safe)' },
+                    { step: 0, tag: 'USER', cls: 'user', text: '"Check Greater Noida weather and append a concise brief to notes.md"' },
+                    { step: 1, tag: 'SYS', cls: 'sys', text: 'POST /v1/chat/completions [model=qwen3:4b, stream=true, tools=2]' },
+                    { step: 2, tag: 'TOOL', cls: 'tool', text: 'Fragment reassembly → get_weather({"city": "Greater Noida"})' },
+                    { step: 3, tag: 'TOOL', cls: 'tool', text: 'Result: 24°C, Clear sky · Chaining → write_note({"file": "notes.md"})' },
+                    { step: 3, tag: 'SYS', cls: 'sys', text: 'Step 2/5 within bounded execution guard · Debug trace OK' },
+                    { step: 4, tag: 'OK', cls: 'ok', text: 'Streamed final response & flushed partial/full state to disk memory.' }
+                ]
+            },
+            rag: {
+                spec: 'Stack: nomic-embed-text · Heading-Aware Chunking · Cosine Similarity · ChromaDB',
+                repoText: 'Inspect RAG Pipeline on GitHub →',
+                repoUrl: 'https://github.com/jipal5212-wq/ADVANCED-AI-AGENT',
+                steps: [
+                    'Heading-Aware Split',
+                    'Embed Chunks (Ollama)',
+                    'Cosine Top-K Search',
+                    'Ground Context Prompt',
+                    'Source-Cited Answer'
+                ],
+                traces: [
+                    { step: 0, tag: 'RAG', cls: 'rag', text: 'Parsed 14 markdown sections → 42 heading-aware chunks (overlap=64)' },
+                    { step: 1, tag: 'SYS', cls: 'sys', text: 'Embedded query & chunks via nomic-embed-text (768-dim vectors)' },
+                    { step: 2, tag: 'RAG', cls: 'rag', text: 'Top matches: [architecture.md#L18 cos=0.91], [tools.md#L42 cos=0.86]' },
+                    { step: 2, tag: 'SYS', cls: 'sys', text: 'ChromaDB collection benchmarked vs in-memory cosine store' },
+                    { step: 3, tag: 'TOOL', cls: 'tool', text: 'Injected top-2 chunks into system prompt with strict citation rules' },
+                    { step: 4, tag: 'OK', cls: 'ok', text: 'Answer streamed with inline citations [architecture.md#L18, tools.md#L42].' }
+                ]
+            },
+            cp: {
+                spec: 'Profile: 400+ LeetCode (ashish_astro) · 1010 Codeforces Max (Ashish_2123) · IIIT-D CP',
+                repoText: 'View Codeforces Profile →',
+                repoUrl: 'https://codeforces.com/profile/Ashish_2123',
+                steps: [
+                    'Parse Constraints',
+                    'Select Invariant',
+                    'Verify Complexity',
+                    'Implement in C++',
+                    'Stress Test → AC'
+                ],
+                traces: [
+                    { step: 0, tag: 'USER', cls: 'user', text: 'Contest Problem: N ≤ 2×10⁵, time limit 1.0s → O(N²) will TLE' },
+                    { step: 1, tag: 'SYS', cls: 'sys', text: 'Pattern recognized: Monotonicity on answer → Binary Search + Greedy check()' },
+                    { step: 2, tag: 'RAG', cls: 'rag', text: 'Complexity check: O(N log(maxVal)) ≈ 6×10⁶ ops · Memory: O(N)' },
+                    { step: 3, tag: 'TOOL', cls: 'tool', text: 'Edge cases checked: N=1, overflow via long long, fast I/O ios::sync_with_stdio(0)' },
+                    { step: 4, tag: 'OK', cls: 'ok', text: 'Verdict: Accepted (46 ms, 3.2 MB) · Mindset: Try -> Debug -> Optimize' }
+                ]
             }
-        });
-    }
+        };
 
-    window.addEventListener('scroll', handleReveal);
-    handleReveal(); // Check on load
+        let activeMode = 'agent';
+        let activeTimers = [];
+        let labStarted = false;
+
+        function clearTimers() {
+            activeTimers.forEach(id => clearTimeout(id));
+            activeTimers = [];
+        }
+
+        function runScenario(mode) {
+            clearTimers();
+            activeMode = mode;
+            const data = scenarios[mode];
+
+            specEl.textContent = data.spec;
+            repoLinkEl.textContent = data.repoText;
+            repoLinkEl.href = data.repoUrl;
+
+            pipelineEl.innerHTML = `<div class="pipe-title">Execution Pipeline</div>` +
+                data.steps.map((label, idx) => `
+                    <div class="pipe-node" data-step="${idx}">
+                        <span class="pipe-step-num">${idx + 1}</span>
+                        <span>${label}</span>
+                    </div>
+                `).join('');
+
+            terminalEl.innerHTML = '';
+            const nodes = pipelineEl.querySelectorAll('.pipe-node');
+
+            data.traces.forEach((item, idx) => {
+                const timer = setTimeout(() => {
+                    nodes.forEach((node, nIdx) => {
+                        node.classList.remove('active');
+                        if (nIdx < item.step) node.classList.add('done');
+                        if (nIdx === item.step) node.classList.add('active');
+                    });
+
+                    const line = document.createElement('div');
+                    line.className = 'trace-line';
+                    const tagEl = document.createElement('span');
+                    tagEl.className = `trace-tag trace-tag--${item.cls}`;
+                    tagEl.textContent = item.tag;
+                    const textEl = document.createElement('span');
+                    textEl.textContent = item.text;
+                    line.appendChild(tagEl);
+                    line.appendChild(textEl);
+                    terminalEl.appendChild(line);
+
+                    if (idx === data.traces.length - 1) {
+                        const finishTimer = setTimeout(() => {
+                            nodes.forEach(node => {
+                                node.classList.remove('active');
+                                node.classList.add('done');
+                            });
+                        }, 450);
+                        activeTimers.push(finishTimer);
+                    }
+                }, idx * 420);
+                activeTimers.push(timer);
+            });
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                labStarted = true;
+                tabBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                runScenario(btn.getAttribute('data-mode'));
+            });
+        });
+
+        if (replayBtn) {
+            replayBtn.addEventListener('click', () => {
+                labStarted = true;
+                runScenario(activeMode);
+            });
+        }
+
+        if ('IntersectionObserver' in window) {
+            const labObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !labStarted) {
+                        labStarted = true;
+                        runScenario(activeMode);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            labObserver.observe(document.getElementById('ai-lab'));
+        } else {
+            runScenario(activeMode);
+        }
+    })();
 
     // ──────────── Project Filters ────────────
     const filterBtns = document.querySelectorAll('.filter-btn');
@@ -135,7 +372,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Update active state
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
@@ -145,6 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const category = card.getAttribute('data-category');
                 if (filter === 'all' || category === filter) {
                     card.classList.remove('hidden');
+                    card.classList.add('visible');
                 } else {
                     card.classList.add('hidden');
                 }
@@ -152,13 +389,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ──────────── Contact Form Handling ────────────
+    // ──────────── Engineering Notebook (Blog) Tabs ────────────
+    const blogTabBtns = document.querySelectorAll('.blog-tab-btn');
+    const blogCards = document.querySelectorAll('.blog-card');
+
+    blogTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-note');
+            blogTabBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            blogCards.forEach(card => {
+                if (card.id === targetId) {
+                    card.classList.remove('hidden-note');
+                    card.classList.add('visible');
+                } else {
+                    card.classList.add('hidden-note');
+                }
+            });
+        });
+    });
+
+    // ──────────── Contact Form Handling (opens pre-filled mailto) ────────────
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
 
-            // Clear previous errors
             document.querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
 
             const name = document.getElementById('form-name').value.trim();
@@ -187,29 +448,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (hasError) return;
 
-            // Show loading state
             submitBtn.classList.add('loading');
             statusEl.textContent = '';
             statusEl.className = 'form-status';
 
-            // Simulate sending (replace with actual API call)
+            const subject = encodeURIComponent(`Portfolio Note from ${name}`);
+            const body = encodeURIComponent(`Hi Ashish,\n\n${message}\n\nBest,\n${name} (${email})`);
+            const mailtoUrl = `mailto:ashishpal2186@gmail.com?subject=${subject}&body=${body}`;
+
             setTimeout(() => {
                 submitBtn.classList.remove('loading');
                 submitBtn.classList.add('success');
-                statusEl.textContent = 'Message sent successfully! I\'ll get back to you soon.';
+                statusEl.textContent = 'Email draft ready! Launching your mail app for ashishpal2186@gmail.com.';
                 statusEl.classList.add('success');
+                window.location.href = mailtoUrl;
 
-                // Reset form after delay
                 setTimeout(() => {
                     contactForm.reset();
                     submitBtn.classList.remove('success');
                     statusEl.textContent = '';
                     statusEl.className = 'form-status';
-                }, 3000);
-            }, 1500);
+                }, 4000);
+            }, 600);
         });
 
-        // Clear error on input
         document.querySelectorAll('.form-input').forEach(input => {
             input.addEventListener('input', () => {
                 input.closest('.form-group').classList.remove('error');
@@ -220,7 +482,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ──────────── Smooth Scroll for all anchor links ────────────
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
             if (target) {
                 e.preventDefault();
                 target.scrollIntoView({
@@ -231,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ──────────── Tic-Tac-Toe Game ────────────
+    // ──────────── Tic-Tac-Toe Game (Minimax AI) ────────────
     (function initTicTacToe() {
         const board = document.getElementById('ttt-board');
         if (!board) return;
@@ -249,30 +513,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let gameState = ['', '', '', '', '', '', '', '', ''];
         let isGameActive = true;
-        let currentPlayer = 'X'; // Human is X
+        let currentPlayer = 'X';
         let difficulty = 'easy';
         let scores = { X: 0, O: 0, draw: 0 };
 
         const winConditions = [
-            [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
-            [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
-            [0, 4, 8], [2, 4, 6]              // diagonals
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
         ];
 
         const funFacts = [
             "Tic-Tac-Toe has 255,168 possible games, but only 138 unique winning positions!",
-            "The game dates back to ancient Egypt around 1300 BC!",
-            "If both players play perfectly, the game always ends in a draw.",
-            "The center square is the most powerful position to control.",
-            "There are 362,880 ways to place X's and O's on the board.",
-            "In 1952, it was one of the first games programmed on a computer (OXO).",
-            "Corner openings give the first player the most winning chances.",
-            "A perfect AI can never lose — only win or draw!",
-            "The game is called 'Noughts and Crosses' in the UK.",
-            "Mathematically, X has 131,184 ways to win and O has 77,904."
+            "Hard mode uses the Minimax algorithm — the classic zero-sum game-tree search!",
+            "If both players play perfectly under Minimax, the game always ends in a draw.",
+            "In 1952, OXO (Tic-Tac-Toe) was one of the first AI games ever programmed on EDSAC.",
+            "Cosine similarity powers RAG retrieval by measuring the angle between embedding vectors!",
+            "Tool-calling agents turn unstructured LLM reasoning into strict JSON Schema execution.",
+            "Corner openings give the first player the highest number of winning branches.",
+            "A depth-penalized Minimax score prefers faster wins and slower losses."
         ];
 
-        // ── Difficulty handlers ──
         diffBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 diffBtns.forEach(b => b.classList.remove('active'));
@@ -282,10 +543,9 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // ── Cell click handler ──
         cells.forEach(cell => {
             cell.addEventListener('click', () => {
-                const index = parseInt(cell.getAttribute('data-index'));
+                const index = parseInt(cell.getAttribute('data-index'), 10);
                 if (gameState[index] !== '' || !isGameActive || currentPlayer !== 'X') return;
 
                 makeMove(index, 'X');
@@ -295,7 +555,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     statusText.textContent = "AI is thinking...";
                     statusIcon.textContent = '🤔';
 
-                    // Small delay for AI to feel "real"
                     setTimeout(() => {
                         const aiMove = getAIMove();
                         if (aiMove !== -1) {
@@ -306,12 +565,11 @@ document.addEventListener('DOMContentLoaded', () => {
                                 statusIcon.textContent = '✏️';
                             }
                         }
-                    }, 400 + Math.random() * 300);
+                    }, 380 + Math.random() * 250);
                 }
             });
         });
 
-        // ── Reset ──
         resetBtn.addEventListener('click', resetGame);
 
         function resetGame() {
@@ -328,10 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
             statusText.textContent = "Your turn (X)";
             statusIcon.textContent = '✏️';
 
-            // Remove any confetti
             board.querySelectorAll('.ttt-confetti').forEach(c => c.remove());
-
-            // Show a new fun fact
             factEl.textContent = funFacts[Math.floor(Math.random() * funFacts.length)];
         }
 
@@ -345,8 +600,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (result) {
                 isGameActive = false;
                 cells.forEach(c => c.classList.add('game-over'));
-
-                // Highlight winning cells
                 result.forEach(i => cells[i].classList.add('winner'));
 
                 if (player === 'X') {
@@ -388,16 +641,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function bumpScore(el) {
             el.classList.remove('bump');
-            void el.offsetWidth; // force reflow
+            void el.offsetWidth;
             el.classList.add('bump');
         }
 
         function spawnConfetti() {
             const colors = ['#d94040', '#3b6b9c', '#6a9f5b', '#e07830', '#7b5ea7', '#f0c330'];
+            const boardWidth = board.clientWidth || 300;
             for (let i = 0; i < 24; i++) {
                 const confetti = document.createElement('div');
                 confetti.className = 'ttt-confetti';
-                confetti.style.left = `${Math.random() * 300}px`;
+                confetti.style.left = `${Math.random() * boardWidth}px`;
                 confetti.style.top = `${Math.random() * 100}px`;
                 confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
                 confetti.style.animationDelay = `${Math.random() * 0.5}s`;
@@ -408,7 +662,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // ── AI Logic ──
         function getAIMove() {
             const empty = gameState.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
             if (empty.length === 0) return -1;
@@ -418,31 +671,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (difficulty === 'medium') {
-                // Try to win
                 for (const i of empty) {
                     gameState[i] = 'O';
                     if (checkWin('O')) { gameState[i] = ''; return i; }
                     gameState[i] = '';
                 }
-                // Try to block
                 for (const i of empty) {
                     gameState[i] = 'X';
                     if (checkWin('X')) { gameState[i] = ''; return i; }
                     gameState[i] = '';
                 }
-                // Take center
                 if (empty.includes(4)) return 4;
-                // Random corner
                 const corners = [0, 2, 6, 8].filter(c => empty.includes(c));
                 if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
-                // Random
                 return empty[Math.floor(Math.random() * empty.length)];
             }
 
-            // Hard — Minimax
             let bestScore = -Infinity;
             let bestMove = empty[0];
-
             for (const i of empty) {
                 gameState[i] = 'O';
                 const score = minimax(gameState, 0, false);
