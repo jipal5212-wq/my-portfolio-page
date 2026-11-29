@@ -1,44 +1,20 @@
 # MY-PORTFOLIO — Ashish Kumar Pal
 
-Personal portfolio website showcasing **AI Engineering** (local-first AI agents, tool-calling workflows, Agentic RAG) and **Competitive Programming** (**400+ LeetCode**, **1010 Codeforces Max Rating**), alongside hackathon builds, robotics/IoT experience, and **9.34 CGPA** in B.Tech AI & ML at Sharda University.
+Personal portfolio website built around **Agentic AI Engineering** and **Competitive Programming**, grounded in real public repositories from [github.com/jipal5212-wq](https://github.com/jipal5212-wq).
 
 ## 🚀 Live Deployment
 
-- Deployed on **Vercel** (`ashish-kumar-pal-portfolio`), configured via `vercel.json`.
-
-## 📂 Project Structure
-
-```
-MY-PORTFOLIO/
-├── index.html              # Semantic HTML5 structure (Hero, About, AI Lab, Skills, Projects, Journey, Notes, Game, Contact)
-├── styles.css              # Tactile papercraft design system & responsive layout
-├── script.js               # Role typewriter, decimal stat counters, AI/CP Lab trace simulator, filters, notebook tabs, Minimax Tic-Tac-Toe
-├── favicon.svg             # Custom papercraft AKP SVG favicon
-├── vercel.json             # Vercel deployment configuration & security headers
-├── .gitignore              # Git ignore rules
-├── assets/
-│   └── images/             # Project & hackathon image assets
-│       ├── linkedin profilepic.jpeg
-│       ├── dartaspart.jpeg
-│       ├── dartasorg.jpeg
-│       ├── 24hack1.jpeg
-│       └── 24hack2.jpeg
-└── README.md               # Project documentation
-```
+- **Production**: https://ashish-kumar-pal-portfolio.vercel.app
+- **Repository**: https://github.com/jipal5212-wq/my-portfolio-page
 
 ## ✨ Highlights
 
-- **AI Engineering & CP Positioning**: Highlights B.Tech AI & ML (9.34 CGPA), local-first AI agent builds (`Qwen3 4B`, `Ollama`, `OpenAI Python SDK`, `ChromaDB`), and competitive programming milestones (400+ LeetCode, 1010 Codeforces Max Rating, IIIT Delhi CP Hackathon).
-- **Interactive AI Agent & CP Lab**: Simulated step-by-step execution trace for **Tool-Calling Agent**, **Agentic RAG Pipeline**, and **CP Contest Solver** with live pipeline state transitions.
-- **Papercraft Aesthetic**: Tactile paper grain, masking tape, pushpins, paperclips, ruled notebook pages, and polaroid photo framing.
-- **Preserved Achievements & Interactive Features**: Filterable project showcase (`ADVANCED-AI-AGENT`, `S-KILLING IT`, `Pathfinder`), Engineering Notebook tabs (including the 1st → 299th LeetCode story), Minimax Tic-Tac-Toe AI, and validated contact workflow.
-
-## 🛠️ Tech Stack
-
-- **Markup**: Semantic HTML5
-- **Styling**: Vanilla CSS3 (Custom Variables, CSS Grid, Flexbox, Keyframes)
-- **Scripting**: Vanilla JavaScript (ES6+, IntersectionObserver, RequestAnimationFrame)
-- **Typography**: Google Fonts (`Caveat`, `Nunito`, `Special Elite`)
+- **Dual Alignment (Agentic AI × Competitive Programming)**:
+  - **Competitive Programming**: ICPC 2026–27 online round participant, IIIT Delhi offline CP hackathon, 400+ LeetCode solved (`ashish_astro`), 1010 Codeforces max rating (`Ashish_2123`), with public C++ vaults (`LEETCODE-DAILY`, `Codeforces-DAILY`, `neetcode-submissions`).
+  - **Agentic AI Engineering**: Framework-free Python agent architecture (`ADVANCED-AI-AGENT` — `simple_python_ai.py`, `tools.py`, `rag.py`, `memory.py`, `chroma_simple.py`), `IsroPR` multilingual space-mission voice AI ([isropr.vercel.app](https://isropr.vercel.app)), `graphifynew`, and `EXPLORING-AI-LIKE-MAD`.
+- **Interactive Workbench (`#ai-lab`)**: Real-time simulated execution trace modeled on the exact functions and modules in `ADVANCED-AI-AGENT` and `Codeforces-DAILY` / `LEETCODE-DAILY`.
+- **Full Project & Hardware Record**: `ADVANCED-AI-AGENT`, `IsroPR`, `S-KILLING IT` (Code Nakshatra 2.0 Team Lead), `Pathfinder AI` (Innovate Bharat 2026), `DART 2.0` portal, CubeSat/LoRa payload, Spider Bot, and ESP32 anti-theft prototypes.
+- **Papercraft Design System**: Tactile paper textures, tape, pushpins, paperclips, Engineering Notebook tabs, and Minimax Tic-Tac-Toe AI.
 
 ## 📬 Connect
 

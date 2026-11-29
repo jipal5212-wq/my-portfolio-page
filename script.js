@@ -1,6 +1,6 @@
 ﻿/* =========================================
    Portfolio — JavaScript
-   Ashish Kumar Pal — AI Engineer & Competitive Programmer
+   Ashish Kumar Pal — Agentic AI & Competitive Programming
    ========================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -80,10 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const roleTypedEl = document.getElementById('role-typed');
     if (roleTypedEl) {
         const phrases = [
-            'Building Local AI Agents & Agentic RAG Systems',
-            'Solving 400+ LeetCode & Codeforces Contest Problems',
-            'B.Tech AI & ML @ Sharda University (9.34 CGPA)',
-            'Engineering Framework-Free Tool Calling in Python'
+            'Writing Framework-Free AI Agents & C++ Contest Solutions',
+            'ICPC 2026-27 · 400+ LeetCode · 1010 Codeforces Max',
+            'Shipping IsroPR (7-Language Voice AI) & Agentic RAG',
+            '549 GitHub Contributions · B.Tech AI & ML (9.34 CGPA)'
         ];
         let phraseIdx = 0;
         let charIdx = phrases[0].length;
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ──────────── Skill Bar & Scroll Reveal (IntersectionObserver) ────────────
     const skillFills = document.querySelectorAll('.skill-fill');
     const revealTargets = document.querySelectorAll(
-        '.section-header, .about-text, .about-cards, .achievements-board, .lab-notebook, .skill-card, .project-filters, .project-card, .cp-event-banner, .exp-card, .blog-tabs, .blog-card, .contact-form-wrapper, .contact-sidebar, .ttt-intro, .ttt-game-area, .ttt-sidebar'
+        '.section-header, .track-card, .about-text, .about-cards, .achievements-board, .module-strip, .lab-notebook, .skill-card, .project-filters, .project-card, .cp-event-banner, .exp-card, .hardware-strip, .blog-tabs, .blog-card, .contact-form-wrapper, .contact-sidebar, .ttt-intro, .ttt-game-area, .ttt-sidebar'
     );
     revealTargets.forEach(el => el.classList.add('reveal'));
 
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ──────────── Interactive AI Agent & CP Lab Bench ────────────
+    // ──────────── Interactive Agentic AI & CP Workbench ────────────
     (function initEngineeringLab() {
         const pipelineEl = document.getElementById('lab-pipeline');
         const terminalEl = document.getElementById('lab-terminal');
@@ -207,63 +207,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const scenarios = {
             agent: {
-                spec: 'Stack: Python · Qwen3 4B (Ollama) · OpenAI Python SDK · JSON Schema · Disk Memory',
+                spec: 'Modules: simple_python_ai.py · tools.py · memory.py · OpenAI Python SDK · Ollama',
                 repoText: 'Inspect ADVANCED-AI-AGENT on GitHub →',
                 repoUrl: 'https://github.com/jipal5212-wq/ADVANCED-AI-AGENT',
                 steps: [
-                    'Load Disk Memory',
-                    'Stream Model Tokens',
-                    'Reassemble Tool Call',
-                    'Execute Bounded Loop',
-                    'Persist & Respond'
+                    'memory.load_chat()',
+                    'stream_chat(history)',
+                    'Reassemble tc.index',
+                    'run_tool() [MAX=5]',
+                    'os.replace() Save'
                 ],
                 traces: [
-                    { step: 0, tag: 'SYS', cls: 'sys', text: 'Loaded 6 turns from ./memory/session_history.json (Ctrl+C safe)' },
-                    { step: 0, tag: 'USER', cls: 'user', text: '"Check Greater Noida weather and append a concise brief to notes.md"' },
-                    { step: 1, tag: 'SYS', cls: 'sys', text: 'POST /v1/chat/completions [model=qwen3:4b, stream=true, tools=2]' },
-                    { step: 2, tag: 'TOOL', cls: 'tool', text: 'Fragment reassembly → get_weather({"city": "Greater Noida"})' },
-                    { step: 3, tag: 'TOOL', cls: 'tool', text: 'Result: 24°C, Clear sky · Chaining → write_note({"file": "notes.md"})' },
-                    { step: 3, tag: 'SYS', cls: 'sys', text: 'Step 2/5 within bounded execution guard · Debug trace OK' },
-                    { step: 4, tag: 'OK', cls: 'ok', text: 'Streamed final response & flushed partial/full state to disk memory.' }
+                    { step: 0, tag: 'MEM', cls: 'sys', text: '/resume → loaded chats/2026-11-26.json via memory.load_chat()' },
+                    { step: 0, tag: 'USER', cls: 'user', text: 'Ashish: "What is our maternity leave policy and current Bangalore weather?"' },
+                    { step: 1, tag: 'LLM', cls: 'sys', text: 'stream_chat() → OpenAI-compatible Ollama stream=True, tools=TOOLS' },
+                    { step: 2, tag: 'TOOL', cls: 'tool', text: 'Delta reassembly [idx=0] → search_knowledge_base({"query": "maternity leave"})' },
+                    { step: 3, tag: 'TOOL', cls: 'tool', text: 'Delta reassembly [idx=1] → get_city_weather({"city": "Bangalore"}) via wttr.in' },
+                    { step: 3, tag: 'SYS', cls: 'sys', text: 'Round 2/5 inside MAX_STEPS guard · Ctrl+C safe KeyboardInterrupt catch ready' },
+                    { step: 4, tag: 'OK', cls: 'ok', text: 'Cited answer streamed (leave_policy.txt #3) & saved atomically via tmp + os.replace().' }
                 ]
             },
             rag: {
-                spec: 'Stack: nomic-embed-text · Heading-Aware Chunking · Cosine Similarity · ChromaDB',
-                repoText: 'Inspect RAG Pipeline on GitHub →',
-                repoUrl: 'https://github.com/jipal5212-wq/ADVANCED-AI-AGENT',
+                spec: 'Modules: rag.py (NumPy cosine + vector_store.json) · chroma_simple.py (HNSW cosine)',
+                repoText: 'Read rag.py & chroma_simple.py →',
+                repoUrl: 'https://github.com/jipal5212-wq/ADVANCED-AI-AGENT/blob/main/rag.py',
                 steps: [
-                    'Heading-Aware Split',
-                    'Embed Chunks (Ollama)',
-                    'Cosine Top-K Search',
-                    'Ground Context Prompt',
-                    'Source-Cited Answer'
+                    'load_documents()',
+                    'chunk_document("\\n\\n")',
+                    'get_embedding()',
+                    'cosine_similarity()',
+                    'Source Citation'
                 ],
                 traces: [
-                    { step: 0, tag: 'RAG', cls: 'rag', text: 'Parsed 14 markdown sections → 42 heading-aware chunks (overlap=64)' },
-                    { step: 1, tag: 'SYS', cls: 'sys', text: 'Embedded query & chunks via nomic-embed-text (768-dim vectors)' },
-                    { step: 2, tag: 'RAG', cls: 'rag', text: 'Top matches: [architecture.md#L18 cos=0.91], [tools.md#L42 cos=0.86]' },
-                    { step: 2, tag: 'SYS', cls: 'sys', text: 'ChromaDB collection benchmarked vs in-memory cosine store' },
-                    { step: 3, tag: 'TOOL', cls: 'tool', text: 'Injected top-2 chunks into system prompt with strict citation rules' },
-                    { step: 4, tag: 'OK', cls: 'ok', text: 'Answer streamed with inline citations [architecture.md#L18, tools.md#L42].' }
+                    { step: 0, tag: 'KB', cls: 'rag', text: 'Loaded 7 .txt KB files: leave_policy.txt, medical_policy.txt, tech_docs.txt...' },
+                    { step: 1, tag: 'RAG', cls: 'rag', text: 'chunk_document() split by "\\n\\n" sections → cached in vector_store.json' },
+                    { step: 2, tag: 'EMB', cls: 'sys', text: 'Embedded via nomic-embed-text; also tested chromadb.PersistentClient("./chromadbStorage")' },
+                    { step: 3, tag: 'SIM', cls: 'rag', text: 'Top-2 cosine matches: 0.91 [leave_policy.txt #3], 0.84 [medical_policy.txt #1]' },
+                    { step: 4, tag: 'OK', cls: 'ok', text: 'Grounded prompt returned: "26 weeks paid leave (leave_policy.txt #3)".' }
                 ]
             },
             cp: {
-                spec: 'Profile: 400+ LeetCode (ashish_astro) · 1010 Codeforces Max (Ashish_2123) · IIIT-D CP',
-                repoText: 'View Codeforces Profile →',
-                repoUrl: 'https://codeforces.com/profile/Ashish_2123',
+                spec: 'Repos: LEETCODE-DAILY (164 files) · Codeforces-DAILY (58 files) · ICPC 2026–27',
+                repoText: 'Browse Codeforces-DAILY (C++) →',
+                repoUrl: 'https://github.com/jipal5212-wq/Codeforces-DAILY',
                 steps: [
-                    'Parse Constraints',
-                    'Select Invariant',
-                    'Verify Complexity',
-                    'Implement in C++',
-                    'Stress Test → AC'
+                    'Constraint Bounds',
+                    'Invariant / Pattern',
+                    'Complexity Proof',
+                    'C++ Fast I/O Code',
+                    'Accepted Verdict'
                 ],
                 traces: [
-                    { step: 0, tag: 'USER', cls: 'user', text: 'Contest Problem: N ≤ 2×10⁵, time limit 1.0s → O(N²) will TLE' },
-                    { step: 1, tag: 'SYS', cls: 'sys', text: 'Pattern recognized: Monotonicity on answer → Binary Search + Greedy check()' },
-                    { step: 2, tag: 'RAG', cls: 'rag', text: 'Complexity check: O(N log(maxVal)) ≈ 6×10⁶ ops · Memory: O(N)' },
-                    { step: 3, tag: 'TOOL', cls: 'tool', text: 'Edge cases checked: N=1, overflow via long long, fast I/O ios::sync_with_stdio(0)' },
-                    { step: 4, tag: 'OK', cls: 'ok', text: 'Verdict: Accepted (46 ms, 3.2 MB) · Mindset: Try -> Debug -> Optimize' }
+                    { step: 0, tag: 'CF', cls: 'user', text: 'Codeforces-DAILY [1913/B - Swap and Delete, 1904/A - Forked!] · N ≤ 2×10⁵' },
+                    { step: 1, tag: 'ALGO', cls: 'sys', text: 'LEETCODE-DAILY [0004 Median of Two Sorted Arrays] → Partition Binary Search' },
+                    { step: 2, tag: 'MATH', cls: 'rag', text: 'Time O(log(min(m, n))) · Space O(1) — zero extra merge array allocation' },
+                    { step: 3, tag: 'C++', cls: 'tool', text: 'Checked ±INF sentinel bounds for i=0 and i=m splits; verified odd/even median' },
+                    { step: 4, tag: 'AC', cls: 'ok', text: 'Accepted! Archived cleanly in C++ alongside 400+ LeetCode & 1010 CF Rating.' }
                 ]
             }
         };
