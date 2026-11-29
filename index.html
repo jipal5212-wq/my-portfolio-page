@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ashish Kumar Pal — Agentic AI Engineer &amp; Competitive Programmer. B.Tech AI &amp; ML at Sharda University (9.34 CGPA). ICPC 2026-27 participant, 400+ LeetCode, 1010 Codeforces, framework-free Python AI agents, Agentic RAG, and IsroPR.">
-    <meta name="keywords" content="Ashish Kumar Pal, Agentic AI, Competitive Programming, ICPC, LeetCode, Codeforces, Ollama, ChromaDB, IsroPR, Sharda University, Portfolio">
+    <meta name="description"
+        content="Ashish Kumar Pal — Agentic AI Engineer &amp; Competitive Programmer. B.Tech AI &amp; ML at Sharda University (9.34 CGPA). ICPC 2026-27 participant, 400+ LeetCode, 1010 Codeforces, framework-free Python AI agents, and Agentic RAG.">
+    <meta name="keywords"
+        content="Ashish Kumar Pal, Agentic AI, Competitive Programming, ICPC, LeetCode, Codeforces, C++, Ollama, ChromaDB, Sharda University, Portfolio">
     <meta name="author" content="Ashish Kumar Pal">
     <meta name="theme-color" content="#f6f1e7">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:title" content="Ashish Kumar Pal — Agentic AI &amp; Competitive Programming">
-    <meta property="og:description" content="ICPC 2026-27 · 400+ LeetCode · 1010 Codeforces · Framework-Free Python AI Agents &amp; Agentic RAG · IsroPR · 9.34 CGPA.">
+    <meta property="og:description"
+        content="ICPC 2026-27 · 400+ LeetCode · 1010 Codeforces · Framework-Free Python AI Agents &amp; Agentic RAG · 9.34 CGPA.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="assets/images/linkedin%20profilepic.jpeg">
 
@@ -19,9 +23,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Special+Elite&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <!-- ====== HEADER & NOTEBOOK TABS ====== -->
@@ -32,18 +39,30 @@
                     <span class="logo-bracket">&lt;</span>AKP<span class="logo-bracket"> /&gt;</span>
                 </a>
                 <div class="header-actions">
-                    <button type="button" class="mode-toggle" id="mode-toggle" title="Switch between focused tab pages and full-page scroll">
+                    <button type="button" class="mode-toggle" id="mode-toggle"
+                        title="Switch between focused tab pages and full-page scroll">
                         <span id="mode-toggle-label">Full Page</span>
                     </button>
                 </div>
             </div>
 
-            <nav class="tab-nav" id="tab-nav" aria-label="Portfolio sections">
-                <button type="button" class="tab-pill active" data-view="overview" aria-selected="true">Overview</button>
-                <button type="button" class="tab-pill" data-view="work" aria-selected="false">AI Lab &amp; Projects</button>
-                <button type="button" class="tab-pill" data-view="skills" aria-selected="false">Skills &amp; Record</button>
-                <button type="button" class="tab-pill" data-view="journey" aria-selected="false">Events &amp; Hardware</button>
-                <button type="button" class="tab-pill" data-view="connect" aria-selected="false">Notes, Game &amp; Contact</button>
+            <nav aria-label="Portfolio sections">
+                <div class="tab-nav" id="tab-nav" role="tablist" aria-label="Portfolio sections">
+                    <button type="button" class="tab-pill active" id="tab-overview" role="tab" data-view="overview"
+                        aria-selected="true" aria-controls="view-overview">Overview</button>
+                    <button type="button" class="tab-pill" id="tab-work" role="tab" data-view="work"
+                        aria-selected="false" aria-controls="view-work">AI Lab &amp;
+                        Projects</button>
+                    <button type="button" class="tab-pill" id="tab-skills" role="tab" data-view="skills"
+                        aria-selected="false" aria-controls="view-skills">Skills &amp;
+                        Record</button>
+                    <button type="button" class="tab-pill" id="tab-journey" role="tab" data-view="journey"
+                        aria-selected="false" aria-controls="view-journey">Events &amp;
+                        Hackathons</button>
+                    <button type="button" class="tab-pill" id="tab-connect" role="tab" data-view="connect"
+                        aria-selected="false" aria-controls="view-connect">Notes, Game &amp;
+                        Contact</button>
+                </div>
             </nav>
         </div>
     </header>
@@ -53,7 +72,8 @@
         <!-- =========================================================
              VIEW 1: OVERVIEW (Hero + Dual Alignment + Quick Connect)
              ========================================================= -->
-        <section class="view-panel active" id="view-overview" data-view-name="overview">
+        <section class="view-panel active" id="view-overview" data-view-name="overview" role="tabpanel"
+            aria-labelledby="tab-overview">
             <div class="container">
 
                 <div class="hero-card" id="overview">
@@ -67,7 +87,12 @@
                             <span id="role-typed">Framework-Free AI Agents &amp; C++ Contest Solving</span>
                         </p>
                         <p class="hero-summary">
-                            2nd-year <strong>B.Tech AI &amp; ML</strong> student at Sharda University (<strong>9.34 CGPA</strong>). I pair <strong>Competitive Programming</strong> discipline with first-principles <strong>Agentic AI Engineering</strong> — building streaming tool-calling loops, disk memory, and RAG pipelines from scratch, plus live apps like <strong>IsroPR</strong>.
+                            2nd-year <strong>B.Tech AI &amp; ML</strong> student at Sharda University (<strong>9.34
+                                CGPA</strong>). I pair <strong>Competitive Programming</strong> discipline
+                            (<strong>ICPC 2026–27</strong>, <strong>400+ LeetCode</strong>, <strong>1010
+                                Codeforces</strong>) with first-principles <strong>Agentic AI Engineering</strong> —
+                            building streaming tool-calling loops, crash-safe disk memory, and RAG pipelines from
+                            scratch.
                         </p>
 
                         <div class="hero-stats">
@@ -90,15 +115,19 @@
                         </div>
 
                         <div class="hero-cta">
-                            <button type="button" class="btn btn-primary" data-goto-view="work">Explore AI Lab &amp; Projects →</button>
-                            <button type="button" class="btn btn-outline" data-goto-view="connect" data-scroll="#contact">Get in Touch</button>
-                            <a href="https://github.com/jipal5212-wq" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+                            <button type="button" class="btn btn-primary" data-goto-view="work">Explore AI Lab &amp;
+                                Projects →</button>
+                            <button type="button" class="btn btn-outline" data-goto-view="connect"
+                                data-scroll="#contact">Get in Touch</button>
+                            <a href="https://github.com/jipal5212-wq" target="_blank" rel="noopener"
+                                class="btn btn-ghost">GitHub</a>
                         </div>
                     </div>
 
                     <div class="hero-photo-wrap">
                         <div class="polaroid-frame">
-                            <img src="assets/images/linkedin%20profilepic.jpeg" alt="Ashish Kumar Pal" width="240" height="240" fetchpriority="high" decoding="async">
+                            <img src="assets/images/linkedin%20profilepic.jpeg" alt="Ashish Kumar Pal" width="240"
+                                height="240" fetchpriority="high" decoding="async">
                             <div class="polaroid-foot">
                                 <span>Greater Noida, India</span>
                                 <span class="stamp">AI + CP</span>
@@ -112,28 +141,38 @@
                     <article class="paper-card accent-blue">
                         <div class="card-top">
                             <span class="mini-badge">Track 01 · Agentic AI</span>
-                            <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener" class="card-ext">Repo →</a>
+                            <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener"
+                                class="card-ext">Repo →</a>
                         </div>
                         <h2>Agents Built From First Principles</h2>
-                        <p>No heavy agent frameworks. I write raw OpenAI-compatible Ollama streaming loops, <code>tc.index</code> tool-call reassembly, <code>MAX_STEPS = 5</code> safety limits, atomic <code>os.replace()</code> memory persistence, NumPy/ChromaDB RAG with cited answers, and live voice AI apps like <a href="https://isropr.vercel.app" target="_blank" rel="noopener" class="text-link">IsroPR</a>.</p>
+                        <p>No heavy agent frameworks. I write raw OpenAI-compatible Ollama streaming loops,
+                            <code>tc.index</code> tool-call reassembly, <code>MAX_STEPS = 5</code> safety limits, atomic
+                            <code>os.replace()</code> memory persistence, NumPy/ChromaDB RAG with cited answers, and
+                            knowledge-graph agent harnesses.</p>
                     </article>
 
                     <article class="paper-card accent-red">
                         <div class="card-top">
                             <span class="mini-badge mini-badge--red">Track 02 · Competitive Coding</span>
-                            <a href="https://codeforces.com/profile/Ashish_2123" target="_blank" rel="noopener" class="card-ext">Codeforces →</a>
+                            <a href="https://codeforces.com/profile/Ashish_2123" target="_blank" rel="noopener"
+                                class="card-ext">Codeforces →</a>
                         </div>
                         <h2>Contests, Invariants &amp; C++ Speed</h2>
-                        <p><strong>ICPC 2026–27</strong> online round &amp; <strong>IIIT Delhi CP Hackathon</strong> offline participant. Solved <strong>400+ LeetCode</strong> problems (<strong>1010 CF max rating</strong>) with public C++ archives in <code>LEETCODE-DAILY</code>, <code>Codeforces-DAILY</code>, and <code>neetcode-submissions</code>.</p>
+                        <p><strong>ICPC 2026–27</strong> online round &amp; <strong>IIIT Delhi CP Hackathon</strong>
+                            offline participant. Solved <strong>400+ LeetCode</strong> problems (<strong>1010 CF max
+                                rating</strong>) with public C++ archives in <code>LEETCODE-DAILY</code>,
+                            <code>Codeforces-DAILY</code>, and <code>neetcode-submissions</code>.</p>
                     </article>
                 </div>
 
                 <!-- Quick Personal Touch + Next Page -->
                 <div class="overview-footer-row">
                     <div class="quote-strip">
-                        <span>🏏 Cricket All-Rounder &amp; 🔭 Astrophysics / ISRO Enthusiast — <em>"Exploring the universe through code, intelligence &amp; physics."</em></span>
+                        <span>🏏 Cricket All-Rounder &amp; 🔭 Astrophysics / ISRO Enthusiast — <em>"Exploring the
+                                universe through code, intelligence &amp; physics."</em></span>
                     </div>
-                    <button type="button" class="next-tab-btn" data-goto-view="work">Next: AI Lab &amp; Projects →</button>
+                    <button type="button" class="next-tab-btn" data-goto-view="work">Next: AI Lab &amp; Projects
+                        →</button>
                 </div>
 
             </div>
@@ -142,22 +181,27 @@
         <!-- =========================================================
              VIEW 2: AI LAB & PROJECTS
              ========================================================= -->
-        <section class="view-panel" id="view-work" data-view-name="work">
+        <section class="view-panel" id="view-work" data-view-name="work" role="tabpanel" aria-labelledby="tab-work">
             <div class="container">
 
                 <!-- Interactive Agent & CP Workbench -->
                 <div class="section-head" id="ai-lab">
                     <span class="paper-tag">// Interactive Workbench</span>
                     <h2 class="section-title">Inside <code>ADVANCED-AI-AGENT</code> &amp; CP Flow</h2>
-                    <p class="section-sub">Tap a tab to trace the actual Python modules (<code>simple_python_ai.py</code>, <code>tools.py</code>, <code>rag.py</code>, <code>memory.py</code>, <code>chroma_simple.py</code>) and C++ contest solving.</p>
+                    <p class="section-sub">Tap a tab to trace the actual Python modules
+                        (<code>simple_python_ai.py</code>, <code>tools.py</code>, <code>rag.py</code>,
+                        <code>memory.py</code>, <code>chroma_simple.py</code>) and C++ contest solving.</p>
                 </div>
 
                 <div class="lab-box">
                     <div class="lab-bar">
-                        <div class="lab-tabs" role="tablist">
-                            <button type="button" class="lab-tab active" data-mode="agent">🤖 Tool-Calling Loop</button>
-                            <button type="button" class="lab-tab" data-mode="rag">📚 rag.py + ChromaDB</button>
-                            <button type="button" class="lab-tab" data-mode="cp">⚡ C++ Contest Flow</button>
+                        <div class="lab-tabs" role="tablist" aria-label="Workbench scenarios">
+                            <button type="button" class="lab-tab active" role="tab" aria-selected="true"
+                                aria-controls="lab-terminal" data-mode="agent">🤖 Tool-Calling Loop</button>
+                            <button type="button" class="lab-tab" role="tab" aria-selected="false"
+                                aria-controls="lab-terminal" data-mode="rag">📚 rag.py + ChromaDB</button>
+                            <button type="button" class="lab-tab" role="tab" aria-selected="false"
+                                aria-controls="lab-terminal" data-mode="cp">⚡ C++ Contest Flow</button>
                         </div>
                         <button type="button" class="lab-replay" id="lab-replay">↻ Replay</button>
                     </div>
@@ -165,7 +209,8 @@
                     <div class="lab-term" id="lab-terminal" aria-live="polite"></div>
                     <div class="lab-foot">
                         <span id="lab-spec">Modules: simple_python_ai.py · tools.py · memory.py · Ollama</span>
-                        <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener" id="lab-repo-link">View on GitHub →</a>
+                        <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener"
+                            id="lab-repo-link">View on GitHub →</a>
                     </div>
                 </div>
 
@@ -176,102 +221,122 @@
                 </div>
 
                 <div class="filter-row" id="project-filters">
-                    <button type="button" class="filter-btn active" data-filter="all">All (7)</button>
+                    <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
                     <button type="button" class="filter-btn" data-filter="ai">Agentic AI</button>
                     <button type="button" class="filter-btn" data-filter="cp">Competitive Coding</button>
                     <button type="button" class="filter-btn" data-filter="hackathon">Hackathons</button>
                     <button type="button" class="filter-btn" data-filter="web">Web &amp; Robotics</button>
                 </div>
 
-                <div class="cards-grid cards-grid--2">
+                <div class="cards-grid cards-grid--2" id="projects-grid">
                     <article class="paper-card card-wide" data-category="ai" id="proj-ai-agent">
                         <div class="card-top">
                             <span class="mini-badge">★ Flagship · Agentic AI</span>
-                            <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener" class="card-ext">GitHub →</a>
+                            <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener"
+                                class="card-ext">GitHub →</a>
                         </div>
                         <h3>ADVANCED-AI-AGENT — Framework-Free Local Agent &amp; RAG</h3>
-                        <p>Local-first Python assistant wired directly to Ollama's OpenAI-compatible API. Includes <code>/new</code>, <code>/chats</code>, <code>/resume</code> session commands, crash-safe atomic <code>os.replace()</code> JSON memory, streaming tool-call fragment reassembly, <code>MAX_STEPS=5</code> guard, graceful <code>Ctrl+C</code> state saving, and NumPy + ChromaDB HNSW vector search with citations.</p>
+                        <p>Local-first Python assistant wired directly to Ollama's OpenAI-compatible API. Includes
+                            <code>/new</code>, <code>/chats</code>, <code>/resume</code> session commands, crash-safe
+                            atomic <code>os.replace()</code> JSON memory, streaming tool-call fragment reassembly,
+                            <code>MAX_STEPS=5</code> guard, graceful <code>Ctrl+C</code> state saving, and NumPy +
+                            ChromaDB HNSW vector search with citations.</p>
                         <div class="chip-row">
-                            <span class="chip">Python</span><span class="chip">Ollama (Qwen3 / Llama3.2)</span><span class="chip">OpenAI SDK</span><span class="chip">ChromaDB</span><span class="chip">NumPy</span><span class="chip">JSON Schema</span>
-                        </div>
-                    </article>
-
-                    <article class="paper-card" data-category="ai" id="proj-isropr">
-                        <div class="card-top">
-                            <span class="mini-badge">Live AI Voice App</span>
-                            <a href="https://isropr.vercel.app" target="_blank" rel="noopener" class="card-ext">Live Site →</a>
-                        </div>
-                        <h3>IsroPR — Multilingual ISRO Voice AI</h3>
-                        <p>Covers 25+ historic ISRO missions &amp; Indian space startups with interactive Space Chat and high-definition AI audio narration in <strong>7 Indian languages</strong> powered by <strong>Gnani AI</strong>.</p>
-                        <div class="chip-row">
-                            <span class="chip">Gnani AI Voice</span><span class="chip">Space Chat</span><span class="chip">7 Languages</span><span class="chip">Vercel</span>
+                            <span class="chip">Python</span><span class="chip">Ollama (Qwen3 / Llama3.2)</span><span
+                                class="chip">OpenAI SDK</span><span class="chip">ChromaDB</span><span
+                                class="chip">NumPy</span><span class="chip">JSON Schema</span>
                         </div>
                     </article>
 
                     <article class="paper-card" data-category="hackathon" id="proj-skillingit">
                         <div class="card-top">
                             <span class="mini-badge mini-badge--purple">Team Lead · Code Nakshatra 2.0</span>
-                            <a href="https://github.com/jipal5212-wq/Code_Nakshatra-S-KILLING-it" target="_blank" rel="noopener" class="card-ext">GitHub →</a>
+                            <a href="https://github.com/jipal5212-wq/Code_Nakshatra-S-KILLING-it" target="_blank"
+                                rel="noopener" class="card-ext">GitHub →</a>
                         </div>
                         <h3>S-KILLING IT — Execution Learning Arena</h3>
-                        <p>24h national hackathon offline finalist. Combines daily build tasks, proof-of-work reviews (<code>arena.html</code>, <code>analytics.html</code>), streak tracking, and <strong>Google Gemini API</strong> evaluation (<code>ai-eval.js</code>).</p>
+                        <p>24h national hackathon offline finalist. Combines daily build tasks, proof-of-work reviews
+                            (<code>arena.html</code>, <code>analytics.html</code>), streak tracking, and <strong>Google
+                                Gemini API</strong> evaluation (<code>ai-eval.js</code>).</p>
                         <div class="chip-row">
-                            <span class="chip">Express.js</span><span class="chip">Tailwind CSS</span><span class="chip">Gemini API</span><span class="chip">Vercel</span>
+                            <span class="chip">Express.js</span><span class="chip">Tailwind CSS</span><span
+                                class="chip">Gemini API</span><span class="chip">Vercel</span>
                         </div>
                     </article>
 
                     <article class="paper-card" data-category="hackathon" id="proj-pathfinder">
                         <div class="card-top">
                             <span class="mini-badge mini-badge--purple">Innovate Bharat '26</span>
-                            <button type="button" class="card-ext btn-link" data-goto-view="journey" data-scroll="#exp-hack1">Event Log →</button>
+                            <button type="button" class="card-ext btn-link" data-goto-view="journey"
+                                data-scroll="#exp-hack1">Event Log →</button>
                         </div>
                         <h3>Pathfinder AI — Career Guidance Platform</h3>
-                        <p>Built during a 24h hackathon for high-school students: multilingual AI career assistant, scholarship finder, structured career roadmaps, and aptitude assessment.</p>
+                        <p>Built during a 24h hackathon for high-school students: multilingual AI career assistant,
+                            scholarship finder, structured career roadmaps, and aptitude assessment.</p>
                         <div class="chip-row">
-                            <span class="chip">Multilingual AI</span><span class="chip">Roadmaps</span><span class="chip">JavaScript</span>
+                            <span class="chip">Multilingual AI</span><span class="chip">Roadmaps</span><span
+                                class="chip">JavaScript</span>
                         </div>
                     </article>
 
                     <article class="paper-card" data-category="cp" id="proj-cp-vault">
                         <div class="card-top">
                             <span class="mini-badge mini-badge--red">C++ · 237 Files</span>
-                            <a href="https://github.com/jipal5212-wq/LEETCODE-DAILY" target="_blank" rel="noopener" class="card-ext">LeetCode →</a>
+                            <a href="https://github.com/jipal5212-wq/LEETCODE-DAILY" target="_blank" rel="noopener"
+                                class="card-ext">LeetCode →</a>
                         </div>
                         <h3>Competitive Programming C++ Vault</h3>
-                        <p>Daily C++ solutions across <a href="https://github.com/jipal5212-wq/LEETCODE-DAILY" target="_blank" rel="noopener" class="text-link">LEETCODE-DAILY</a> (164 files), <a href="https://github.com/jipal5212-wq/Codeforces-DAILY" target="_blank" rel="noopener" class="text-link">Codeforces-DAILY</a> (58 files), and <a href="https://github.com/jipal5212-wq/neetcode-submissions" target="_blank" rel="noopener" class="text-link">NeetCode</a>.</p>
+                        <p>Daily C++ solutions across <a href="https://github.com/jipal5212-wq/LEETCODE-DAILY"
+                                target="_blank" rel="noopener" class="text-link">LEETCODE-DAILY</a> (164 files), <a
+                                href="https://github.com/jipal5212-wq/Codeforces-DAILY" target="_blank" rel="noopener"
+                                class="text-link">Codeforces-DAILY</a> (58 files), and <a
+                                href="https://github.com/jipal5212-wq/neetcode-submissions" target="_blank"
+                                rel="noopener" class="text-link">NeetCode</a>.</p>
                         <div class="chip-row">
-                            <span class="chip">C++ STL</span><span class="chip">DP &amp; Graphs</span><span class="chip">Binary Search</span><span class="chip">ICPC Prep</span>
+                            <span class="chip">C++ STL</span><span class="chip">DP &amp; Graphs</span><span
+                                class="chip">Binary Search</span><span class="chip">ICPC Prep</span>
                         </div>
                     </article>
 
                     <article class="paper-card" data-category="ai" id="proj-ai-explore">
                         <div class="card-top">
                             <span class="mini-badge">Agent Skills &amp; R&amp;D</span>
-                            <a href="https://github.com/jipal5212-wq/graphifynew" target="_blank" rel="noopener" class="card-ext">Graphify →</a>
+                            <a href="https://github.com/jipal5212-wq/graphifynew" target="_blank" rel="noopener"
+                                class="card-ext">Graphify →</a>
                         </div>
                         <h3>Knowledge Graphs &amp; Agent Harness R&amp;D</h3>
-                        <p><a href="https://github.com/jipal5212-wq/graphifynew" target="_blank" rel="noopener" class="text-link">graphifynew</a> converts code, docs &amp; images into queryable knowledge graphs for Claude Code / Codex / OpenCode; paired with <a href="https://github.com/jipal5212-wq/EXPLORING-AI-LIKE-MAD" target="_blank" rel="noopener" class="text-link">EXPLORING-AI-LIKE-MAD</a>.</p>
+                        <p><a href="https://github.com/jipal5212-wq/graphifynew" target="_blank" rel="noopener"
+                                class="text-link">graphifynew</a> converts code, docs &amp; images into queryable
+                            knowledge graphs for Claude Code / Codex / OpenCode; paired with <a
+                                href="https://github.com/jipal5212-wq/EXPLORING-AI-LIKE-MAD" target="_blank"
+                                rel="noopener" class="text-link">EXPLORING-AI-LIKE-MAD</a>.</p>
                         <div class="chip-row">
-                            <span class="chip">Python</span><span class="chip">Knowledge Graphs</span><span class="chip">MCP</span>
+                            <span class="chip">Python</span><span class="chip">Knowledge Graphs</span><span
+                                class="chip">MCP</span>
                         </div>
                     </article>
 
                     <article class="paper-card" data-category="web" id="proj-dart-web">
                         <div class="card-top">
                             <span class="mini-badge">TypeScript &amp; Web</span>
-                            <a href="https://github.com/jipal5212-wq/DART2.0--Drones-and-Robotics-Training-" target="_blank" rel="noopener" class="card-ext">DART 2.0 →</a>
+                            <a href="https://github.com/jipal5212-wq/DART2.0--Drones-and-Robotics-Training-"
+                                target="_blank" rel="noopener" class="card-ext">DART 2.0 →</a>
                         </div>
                         <h3>DART 2.0 Portal &amp; This Portfolio</h3>
-                        <p>Built the TypeScript/React DART 2.0 Robotics &amp; Drone workshop site alongside this lightweight <a href="https://github.com/jipal5212-wq/my-portfolio-page" target="_blank" rel="noopener" class="text-link">portfolio</a>.</p>
+                        <p>Built the TypeScript/React DART 2.0 Robotics &amp; Drone workshop site alongside this
+                            lightweight <a href="https://github.com/jipal5212-wq/my-portfolio-page" target="_blank"
+                                rel="noopener" class="text-link">portfolio</a>.</p>
                         <div class="chip-row">
-                            <span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">HTML/CSS/JS</span><span class="chip">Vercel</span>
+                            <span class="chip">TypeScript</span><span class="chip">React</span><span
+                                class="chip">HTML/CSS/JS</span><span class="chip">Vercel</span>
                         </div>
                     </article>
                 </div>
 
                 <div class="view-pager">
                     <button type="button" class="next-tab-btn" data-goto-view="overview">← Overview</button>
-                    <button type="button" class="next-tab-btn" data-goto-view="skills">Next: Skills &amp; Record →</button>
+                    <button type="button" class="next-tab-btn" data-goto-view="skills">Next: Skills &amp; Record
+                        →</button>
                 </div>
 
             </div>
@@ -280,7 +345,8 @@
         <!-- =========================================================
              VIEW 3: SKILLS & ACHIEVEMENTS
              ========================================================= -->
-        <section class="view-panel" id="view-skills" data-view-name="skills">
+        <section class="view-panel" id="view-skills" data-view-name="skills" role="tabpanel"
+            aria-labelledby="tab-skills">
             <div class="container">
 
                 <div class="section-head" id="achievements">
@@ -289,12 +355,14 @@
                 </div>
 
                 <div class="cards-grid cards-grid--3">
-                    <a href="https://leetcode.com/u/ashish_astro/" target="_blank" rel="noopener" class="paper-card stamp-card">
+                    <a href="https://leetcode.com/u/ashish_astro/" target="_blank" rel="noopener"
+                        class="paper-card stamp-card">
                         <span class="mini-badge">DSA</span>
                         <h3>400+ LeetCode</h3>
                         <p><code>ashish_astro</code> · 84 daily C++ problem folders archived</p>
                     </a>
-                    <a href="https://codeforces.com/profile/Ashish_2123" target="_blank" rel="noopener" class="paper-card stamp-card">
+                    <a href="https://codeforces.com/profile/Ashish_2123" target="_blank" rel="noopener"
+                        class="paper-card stamp-card">
                         <span class="mini-badge mini-badge--red">CODEFORCES</span>
                         <h3>1010 Max Rating</h3>
                         <p><code>Ashish_2123</code> · 100+ solved · Div.2/3/4 archives</p>
@@ -330,44 +398,64 @@
                     <div class="paper-card">
                         <h3>🤖 Agentic AI &amp; LLM Engineering</h3>
                         <div class="chip-row">
-                            <span class="chip">Agent Execution Loops</span><span class="chip">JSON Schema Tool Calling</span><span class="chip">Token Streaming</span><span class="chip">Agentic RAG</span><span class="chip">Persistent Disk Memory</span><span class="chip">Ollama (Qwen3 / Llama3.2)</span><span class="chip">OpenAI Python SDK</span><span class="chip">ChromaDB (HNSW)</span><span class="chip">nomic-embed-text</span><span class="chip">Cosine Similarity</span><span class="chip">Google Gemini API</span><span class="chip">Gnani AI Voice</span><span class="chip">MCP &amp; Harnesses</span>
+                            <span class="chip">Agent Execution Loops</span><span class="chip">JSON Schema Tool
+                                Calling</span><span class="chip">Token Streaming</span><span class="chip">Agentic
+                                RAG</span><span class="chip">Persistent Disk Memory</span><span class="chip">Ollama
+                                (Qwen3 / Llama3.2)</span><span class="chip">OpenAI Python SDK</span><span
+                                class="chip">ChromaDB (HNSW)</span><span class="chip">nomic-embed-text</span><span
+                                class="chip">Cosine Similarity</span><span class="chip">Google Gemini API</span><span
+                                class="chip">MCP &amp; Harnesses</span>
                         </div>
                     </div>
 
                     <div class="paper-card">
                         <h3>⚡ Competitive Programming &amp; Core</h3>
                         <div class="chip-row">
-                            <span class="chip">C++ &amp; STL</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">C</span><span class="chip">Dynamic Programming</span><span class="chip">Graphs &amp; Trees</span><span class="chip">Binary Search</span><span class="chip">Greedy &amp; Math</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
+                            <span class="chip">C++ &amp; STL</span><span class="chip">Python</span><span
+                                class="chip">JavaScript</span><span class="chip">TypeScript</span><span
+                                class="chip">C</span><span class="chip">Dynamic Programming</span><span
+                                class="chip">Graphs &amp; Trees</span><span class="chip">Binary Search</span><span
+                                class="chip">Greedy &amp; Math</span><span class="chip">NumPy</span><span
+                                class="chip">Pandas</span>
                         </div>
                     </div>
 
                     <div class="paper-card">
                         <h3>🛠️ AI Coding Agents &amp; Dev Tools</h3>
                         <div class="chip-row">
-                            <span class="chip">Claude Code</span><span class="chip">OpenAI Codex</span><span class="chip">Cursor</span><span class="chip">Google Antigravity</span><span class="chip">OpenCode</span><span class="chip">Graphify Skills</span><span class="chip">Git &amp; GitHub</span><span class="chip">VS Code</span><span class="chip">Google Colab</span><span class="chip">Vercel</span>
+                            <span class="chip">Claude Code</span><span class="chip">OpenAI Codex</span><span
+                                class="chip">Cursor</span><span class="chip">Google Antigravity</span><span
+                                class="chip">OpenCode</span><span class="chip">Graphify Skills</span><span
+                                class="chip">Git &amp; GitHub</span><span class="chip">VS Code</span><span
+                                class="chip">Google Colab</span><span class="chip">Vercel</span>
                         </div>
                     </div>
 
                     <div class="paper-card">
                         <h3>🌐 Web Stack &amp; Embedded Hardware</h3>
                         <div class="chip-row">
-                            <span class="chip">HTML5 &amp; Tailwind CSS</span><span class="chip">React.js</span><span class="chip">Node.js &amp; Express.js</span><span class="chip">MongoDB</span><span class="chip">REST APIs</span><span class="chip">Raspberry Pi &amp; LoRa</span><span class="chip">ESP32 &amp; Arduino</span><span class="chip">Drones &amp; Sensors</span>
+                            <span class="chip">HTML5 &amp; Tailwind CSS</span><span class="chip">React.js</span><span
+                                class="chip">Node.js &amp; Express.js</span><span class="chip">MongoDB</span><span
+                                class="chip">REST APIs</span><span class="chip">Raspberry Pi &amp; LoRa</span><span
+                                class="chip">ESP32 &amp; Arduino</span><span class="chip">Drones &amp; Sensors</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="view-pager">
                     <button type="button" class="next-tab-btn" data-goto-view="work">← AI Lab &amp; Projects</button>
-                    <button type="button" class="next-tab-btn" data-goto-view="journey">Next: Events &amp; Hardware →</button>
+                    <button type="button" class="next-tab-btn" data-goto-view="journey">Next: Events &amp; Hackathons
+                        →</button>
                 </div>
 
             </div>
         </section>
 
         <!-- =========================================================
-             VIEW 4: EVENTS, HACKATHONS & HARDWARE
+             VIEW 4: EVENTS, CONTESTS & HACKATHONS
              ========================================================= -->
-        <section class="view-panel" id="view-journey" data-view-name="journey">
+        <section class="view-panel" id="view-journey" data-view-name="journey" role="tabpanel"
+            aria-labelledby="tab-journey">
             <div class="container">
 
                 <div class="section-head" id="experience">
@@ -379,72 +467,86 @@
                     <div class="paper-card accent-red" id="exp-icpc">
                         <span class="mini-badge mini-badge--red">ICPC 2026–27</span>
                         <h3>ICPC Online Round Participant</h3>
-                        <p>Competed in the International Collegiate Programming Contest online round — solving algorithmic optimization, graph, and math challenges in C++ under contest time limits.</p>
+                        <p>Competed in the International Collegiate Programming Contest online round — solving
+                            algorithmic optimization, graph, and math challenges in C++ under contest time limits.</p>
                     </div>
                     <div class="paper-card accent-blue" id="exp-iiitd">
                         <span class="mini-badge">IIIT Delhi</span>
                         <h3>IIIT Delhi Competitive Programming Hackathon</h3>
-                        <p>Participated in the on-site offline competitive programming contest at IIIT Delhi alongside top collegiate problem solvers.</p>
+                        <p>Participated in the on-site offline competitive programming contest at IIIT Delhi alongside
+                            top collegiate problem solvers.</p>
                     </div>
                 </div>
 
                 <div class="cards-grid cards-grid--2 spaced-top">
                     <article class="photo-card" id="exp-hack2">
-                        <img src="assets/images/24hack2.jpeg" alt="Code Nakshatra 2.0" width="800" height="800" loading="lazy" decoding="async">
+                        <img src="assets/images/24hack2.jpeg" alt="Code Nakshatra 2.0" width="800" height="800"
+                            loading="lazy" decoding="async">
                         <div class="photo-body">
                             <span class="mini-badge mini-badge--purple">Team Lead · Offline Round</span>
                             <h3>Code नक्षत्र 2.0 (National 24h)</h3>
-                            <p>Led our team building S-KILLING IT; selected for the offline round at Trinity Institute, Greater Noida.</p>
+                            <p>Led our team building S-KILLING IT; selected for the offline round at Trinity Institute,
+                                Greater Noida.</p>
                         </div>
                     </article>
 
                     <article class="photo-card" id="exp-dart2">
-                        <img src="assets/images/dartasorg.jpeg" alt="DART 2.0 Core Tech Team" width="800" height="800" loading="lazy" decoding="async">
+                        <img src="assets/images/dartasorg.jpeg" alt="DART 2.0 Core Tech Team" width="800" height="800"
+                            loading="lazy" decoding="async">
                         <div class="photo-body">
                             <span class="mini-badge">Core Tech Team · 7 Days</span>
                             <h3>DART 2.0 Robotics &amp; Drone</h3>
-                            <p>Supported drone builds, built the TypeScript workshop portal, and contributed to Spider Bot sensor integration.</p>
+                            <p>Supported drone builds, coordinated technical workshop operations, and built the
+                                TypeScript/React DART 2.0 workshop portal.</p>
                         </div>
                     </article>
 
                     <article class="photo-card" id="exp-hack1">
-                        <img src="assets/images/24hack1.jpeg" alt="Innovate Bharat Hackathon 2026" width="800" height="800" loading="lazy" decoding="async">
+                        <img src="assets/images/24hack1.jpeg" alt="Innovate Bharat Hackathon 2026" width="800"
+                            height="800" loading="lazy" decoding="async">
                         <div class="photo-body">
                             <span class="mini-badge mini-badge--purple">24h Hackathon</span>
                             <h3>Innovate Bharat '26 (Pathfinder AI)</h3>
-                            <p>Built Pathfinder AI — a multilingual career guidance, scholarship finder, and aptitude platform.</p>
+                            <p>Built Pathfinder AI — a multilingual career guidance, scholarship finder, and aptitude
+                                platform.</p>
                         </div>
                     </article>
 
                     <article class="photo-card" id="exp-dart1">
-                        <img src="assets/images/dartaspart.jpeg" alt="DART 1.0 Robotics Workshop" width="800" height="800" loading="lazy" decoding="async">
+                        <img src="assets/images/dartaspart.jpeg" alt="DART 1.0 Robotics Workshop" width="800"
+                            height="800" loading="lazy" decoding="async">
                         <div class="photo-body">
                             <span class="mini-badge mini-badge--green">4-Day Workshop</span>
                             <h3>DART 1.0 Robotics &amp; IoT</h3>
-                            <p>Hands-on robotics &amp; drone workshop participant; engineered a three-wheel robotic chassis and sensor builds.</p>
+                            <p>Hands-on robotics &amp; drone workshop participant; engineered a three-wheel robotic
+                                chassis and sensor builds.</p>
                         </div>
                     </article>
                 </div>
 
                 <div class="section-head spaced-top">
-                    <span class="paper-tag">// Embedded Lab</span>
-                    <h2 class="section-title">Hardware &amp; Robotics Prototypes</h2>
+                    <span class="paper-tag">// Core Focus</span>
+                    <h2 class="section-title">Competitive Programming &amp; AI Exploration</h2>
                 </div>
 
                 <div class="cards-grid cards-grid--2">
-                    <div class="paper-card">
-                        <h3>🛰️ CubeSat / Weather Balloon Payload</h3>
-                        <p>Explored a Raspberry Pi payload architecture using LoRa communication, camera modules, solar power, and atmospheric sensors.</p>
+                    <div class="paper-card accent-red">
+                        <h3>⚡ Daily C++ Problem Solving &amp; Invariants</h3>
+                        <p>Consistent contest training across Codeforces Div.2/3/4 and LeetCode (400+ solved) —
+                            focusing on DP, graphs, binary search, and clean C++ STL templates.</p>
                     </div>
-                    <div class="paper-card">
-                        <h3>🕷️ Spider Bot &amp; 🚨 ESP32 Anti-Theft</h3>
-                        <p>Contributed to quadruped Spider Bot sensor integration (DART 2.0) and built an ESP32 ultrasonic anti-theft alert prototype.</p>
+                    <div class="paper-card accent-blue">
+                        <h3>🧠 Framework-Free Agents &amp; Local LLMs</h3>
+                        <p>Hands-on R&amp;D with local Ollama models, raw tool-calling loops, HNSW/NumPy RAG, and
+                            MCP/knowledge-graph harnesses in <code>ADVANCED-AI-AGENT</code> and
+                            <code>graphifynew</code>.</p>
                     </div>
                 </div>
 
                 <div class="view-pager">
                     <button type="button" class="next-tab-btn" data-goto-view="skills">← Skills &amp; Record</button>
-                    <button type="button" class="next-tab-btn" data-goto-view="connect">Next: Notes, Game &amp; Contact →</button>
+                    <button type="button" class="next-tab-btn" data-goto-view="connect">Next: Notes, Game &amp; Contact
+                        →</button>
                 </div>
 
             </div>
@@ -453,7 +555,8 @@
         <!-- =========================================================
              VIEW 5: NOTES, MINIMAX GAME & CONTACT
              ========================================================= -->
-        <section class="view-panel" id="view-connect" data-view-name="connect">
+        <section class="view-panel" id="view-connect" data-view-name="connect" role="tabpanel"
+            aria-labelledby="tab-connect">
             <div class="container">
 
                 <!-- Engineering Notebook -->
@@ -463,8 +566,10 @@
                 </div>
 
                 <div class="filter-row">
-                    <button type="button" class="blog-tab-btn filter-btn active" data-note="note-ai">🤖 Note #02 · Framework-Free AI &amp; ICPC</button>
-                    <button type="button" class="blog-tab-btn filter-btn" data-note="note-lc">📖 Note #01 · 1st to 299th LeetCode Story</button>
+                    <button type="button" class="blog-tab-btn filter-btn active" data-note="note-ai">🤖 Note #02 ·
+                        Framework-Free AI &amp; ICPC</button>
+                    <button type="button" class="blog-tab-btn filter-btn" data-note="note-lc">📖 Note #01 · 1st to 299th
+                        LeetCode Story</button>
                 </div>
 
                 <article class="paper-card note-card" id="note-ai">
@@ -473,11 +578,19 @@
                         <span class="note-meta">3 min read</span>
                     </div>
                     <h3>Why I Skip Agent Frameworks — And How Competitive Programming Shapes My AI Engineering</h3>
-                    <p>Crossing <strong>400+ LeetCode</strong>, reaching <strong>1010 on Codeforces</strong>, and competing in <strong>ICPC 2026–27</strong> taught me never to rely on abstractions I couldn't implement from scratch. In <code>ADVANCED-AI-AGENT</code>, I wrote the raw streaming tool loop (<code>MAX_STEPS = 5</code>, <code>tc.index</code> reassembly, <code>Ctrl+C</code> safe catch) and crash-safe atomic <code>os.replace()</code> memory persistence myself — then applied that same rigor to ship <strong>IsroPR</strong> with Gnani AI voice APIs across 7 languages.</p>
+                    <p>Crossing <strong>400+ LeetCode</strong>, reaching <strong>1010 on Codeforces</strong>, and
+                        competing in <strong>ICPC 2026–27</strong> taught me never to rely on abstractions I couldn't
+                        implement from scratch. In <code>ADVANCED-AI-AGENT</code>, I wrote the raw streaming tool loop
+                        (<code>MAX_STEPS = 5</code>, <code>tc.index</code> reassembly, <code>Ctrl+C</code> safe catch)
+                        and crash-safe atomic <code>os.replace()</code> memory persistence myself — grounding every AI
+                        system in the same invariant-first rigor I use in C++ contests.</p>
                     <div class="chip-row">
-                        <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener" class="chip chip-link">ADVANCED-AI-AGENT →</a>
-                        <a href="https://github.com/jipal5212-wq/EXPLORING-AI-LIKE-MAD" target="_blank" rel="noopener" class="chip chip-link">EXPLORING-AI-LIKE-MAD →</a>
-                        <a href="https://isropr.vercel.app" target="_blank" rel="noopener" class="chip chip-link">IsroPR Live →</a>
+                        <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener"
+                            class="chip chip-link">ADVANCED-AI-AGENT →</a>
+                        <a href="https://github.com/jipal5212-wq/EXPLORING-AI-LIKE-MAD" target="_blank" rel="noopener"
+                            class="chip chip-link">EXPLORING-AI-LIKE-MAD →</a>
+                        <a href="https://codeforces.com/profile/Ashish_2123" target="_blank" rel="noopener"
+                            class="chip chip-link">Codeforces (1010) →</a>
                     </div>
                 </article>
 
@@ -487,10 +600,16 @@
                         <span class="note-meta">4 min read · Now 400+ Solved</span>
                     </div>
                     <h3>How I Felt While Solving From My 1st To 299th LeetCode Problem</h3>
-                    <p>The very first problem I solved entirely on my own was around the 20th day of my streak — after sitting 3–4 hours just to understand a single solution when even 3–5 lines felt hard. By problem #299 (and now <strong>400+</strong>), fear turned into curiosity: <em>"OMG, YE MAI NAHI KAR PAUNGA"</em> became <em>"TRY KAR KE DEKHTE HAIN — NAHI BANA TOH KUCH NEW SEEKHUNGA."</em></p>
-                    <blockquote class="note-quote">"Don't fear getting stuck. Read → approach → code → debug → optimize. Your Problem #1 is waiting."</blockquote>
+                    <p>The very first problem I solved entirely on my own was around the 20th day of my streak — after
+                        sitting 3–4 hours just to understand a single solution when even 3–5 lines felt hard. By problem
+                        #299 (and now <strong>400+</strong>), fear turned into curiosity: <em>"OMG, YE MAI NAHI KAR
+                            PAUNGA"</em> became <em>"TRY KAR KE DEKHTE HAIN — NAHI BANA TOH KUCH NEW SEEKHUNGA."</em>
+                    </p>
+                    <blockquote class="note-quote">"Don't fear getting stuck. Read → approach → code → debug → optimize.
+                        Your Problem #1 is waiting."</blockquote>
                     <div class="chip-row">
-                        <a href="https://leetcode.com/u/ashish_astro/" target="_blank" rel="noopener" class="chip chip-link">LeetCode (400+ Solved) →</a>
+                        <a href="https://leetcode.com/u/ashish_astro/" target="_blank" rel="noopener"
+                            class="chip chip-link">LeetCode (400+ Solved) →</a>
                     </div>
                 </article>
 
@@ -503,7 +622,7 @@
                 <div class="paper-card ttt-card">
                     <div class="ttt-layout">
                         <div class="ttt-left">
-                            <div class="ttt-status" id="ttt-status">
+                            <div class="ttt-status" id="ttt-status" aria-live="polite">
                                 <span class="ttt-status-icon">✏️</span>
                                 <span id="ttt-status-text">Your turn (X)</span>
                             </div>
@@ -528,9 +647,11 @@
                             <div class="ttt-diffs">
                                 <button type="button" class="ttt-diff-btn active" data-difficulty="easy">Easy</button>
                                 <button type="button" class="ttt-diff-btn" data-difficulty="medium">Medium</button>
-                                <button type="button" class="ttt-diff-btn" data-difficulty="hard">Hard (Minimax)</button>
+                                <button type="button" class="ttt-diff-btn" data-difficulty="hard">Hard
+                                    (Minimax)</button>
                             </div>
-                            <p class="ttt-fact" id="ttt-fact">Hard mode runs full Minimax game-tree search — it can never lose!</p>
+                            <p class="ttt-fact" id="ttt-fact">Hard mode runs full Minimax game-tree search — it can
+                                never lose!</p>
                             <button type="button" class="btn btn-primary" id="ttt-reset">New Game ↻</button>
                         </div>
                     </div>
@@ -557,11 +678,12 @@
                         </div>
                         <div class="form-group">
                             <label for="form-message">Message</label>
-                            <textarea id="form-message" name="message" rows="4" placeholder="Let's collaborate on Agentic AI or CP..." required></textarea>
+                            <textarea id="form-message" name="message" rows="4"
+                                placeholder="Let's collaborate on Agentic AI or CP..." required></textarea>
                             <span class="form-error">Please enter a message</span>
                         </div>
                         <button type="submit" class="btn btn-primary" id="form-submit">Draft Email to Ashish</button>
-                        <p class="form-status" id="form-status"></p>
+                        <p class="form-status" id="form-status" aria-live="polite"></p>
                     </form>
 
                     <div class="contact-cards">
@@ -577,19 +699,23 @@
                             <strong>📞 Phone · Location</strong>
                             <span>+91 6307526963 · Greater Noida, UP</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/ashish-kumar-pal-59a9122b9/" target="_blank" rel="noopener" class="paper-card c-card">
+                        <a href="https://www.linkedin.com/in/ashish-kumar-pal-59a9122b9/" target="_blank" rel="noopener"
+                            class="paper-card c-card">
                             <strong>💼 LinkedIn</strong>
                             <span>Ashish Kumar Pal</span>
                         </a>
-                        <a href="https://github.com/jipal5212-wq" target="_blank" rel="noopener" class="paper-card c-card">
+                        <a href="https://github.com/jipal5212-wq" target="_blank" rel="noopener"
+                            class="paper-card c-card">
                             <strong>💻 GitHub (549 Contribs)</strong>
                             <span>github.com/jipal5212-wq</span>
                         </a>
-                        <a href="https://leetcode.com/u/ashish_astro/" target="_blank" rel="noopener" class="paper-card c-card">
+                        <a href="https://leetcode.com/u/ashish_astro/" target="_blank" rel="noopener"
+                            class="paper-card c-card">
                             <strong>⚡ LeetCode (400+ Solved)</strong>
                             <span>leetcode.com/u/ashish_astro</span>
                         </a>
-                        <a href="https://codeforces.com/profile/Ashish_2123" target="_blank" rel="noopener" class="paper-card c-card">
+                        <a href="https://codeforces.com/profile/Ashish_2123" target="_blank" rel="noopener"
+                            class="paper-card c-card">
                             <strong>📊 Codeforces (Max 1010)</strong>
                             <span>codeforces.com/profile/Ashish_2123</span>
                         </a>
@@ -597,7 +723,7 @@
                 </div>
 
                 <div class="view-pager">
-                    <button type="button" class="next-tab-btn" data-goto-view="journey">← Events &amp; Hardware</button>
+                    <button type="button" class="next-tab-btn" data-goto-view="journey">← Events &amp; Hackathons</button>
                     <button type="button" class="next-tab-btn" data-goto-view="overview">Back to Overview ↑</button>
                 </div>
 
@@ -608,10 +734,12 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Ashish Kumar Pal · B.Tech AI &amp; ML (9.34 CGPA) · Agentic AI &amp; Competitive Programming</p>
+            <p>&copy; 2026 Ashish Kumar Pal · B.Tech AI &amp; ML (9.34 CGPA) · Agentic AI &amp; Competitive Programming
+            </p>
         </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
+
 </html>

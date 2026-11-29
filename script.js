@@ -11,11 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── View Switching (Tab Mode vs Full Page Mode) ──
     function switchView(viewName, scrollSelector) {
-        if (!document.body.classList.contains('full-scroll')) {
-            viewPanels.forEach(panel => {
-                panel.classList.toggle('active', panel.dataset.viewName === viewName);
-            });
-        }
+        const hasPanel = Array.from(viewPanels).some(p => p.dataset.viewName === viewName);
+        if (!hasPanel) return;
+
+        viewPanels.forEach(panel => {
+            panel.classList.toggle('active', panel.dataset.viewName === viewName);
+        });
 
         tabPills.forEach(pill => {
             const active = pill.dataset.view === viewName;
@@ -29,7 +30,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (scrollSelector) {
-            const target = document.querySelector(scrollSelector);
+            let target = null;
+            try {
+                target = document.querySelector(scrollSelector);
+            } catch {
+                target = null;
+            }
             if (target) {
                 requestAnimationFrame(() => {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -67,9 +73,13 @@ document.addEventListener('DOMContentLoaded', () => {
         modeToggle.addEventListener('click', () => {
             const isFull = document.body.classList.toggle('full-scroll');
             modeLabel.textContent = isFull ? 'Tab View' : 'Full Page';
+            modeToggle.setAttribute('aria-pressed', String(isFull));
             if (isFull && !labStarted) {
                 labStarted = true;
                 window.dispatchEvent(new CustomEvent('start-lab'));
+            }
+            if (!isFull) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
     }
@@ -87,8 +97,20 @@ document.addEventListener('DOMContentLoaded', () => {
         '#contact': 'connect'
     };
 
-    if (window.location.hash && hashToView[window.location.hash]) {
-        switchView(hashToView[window.location.hash], window.location.hash);
+    function handleHashRoute(rawHash) {
+        if (!rawHash || rawHash === '#') return;
+        const id = rawHash.slice(1);
+        const mappedView = hashToView[rawHash];
+        const targetEl = document.getElementById(id);
+        const panelView = targetEl ? targetEl.closest('.view-panel')?.dataset.viewName : null;
+        const viewName = mappedView || panelView;
+        if (!viewName) return;
+
+        if (targetEl && targetEl.classList.contains('note-card')) {
+            const noteBtn = document.querySelector(`.blog-tab-btn[data-note="${id}"]`);
+            if (noteBtn) noteBtn.click();
+        }
+        switchView(viewName, targetEl ? `#${CSS.escape(id)}` : null);
     }
 
     // ── Lightweight Role Typewriter ──
@@ -97,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const phrases = [
             'Framework-Free AI Agents & C++ Contest Solving',
             'ICPC 2026-27 · 400+ LeetCode · 1010 Codeforces',
-            'IsroPR (7-Language Voice AI) & Agentic RAG',
+            'Agentic RAG, Local LLMs & C++ Contest Prep',
             '549 GitHub Contributions · B.Tech AI & ML (9.34 CGPA)'
         ];
         let pIdx = 0;
@@ -186,15 +208,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let mode = 'agent';
         let timers = [];
+        let currentRunId = 0;
 
         function run(selected) {
+            const d = scenarios[selected];
+            if (!d) return;
             timers.forEach(clearTimeout);
             timers = [];
+            const runId = ++currentRunId;
             mode = selected;
-            const d = scenarios[selected];
-            specEl.textContent = d.spec;
-            repoEl.textContent = d.repoText;
-            repoEl.href = d.repoUrl;
+            if (specEl) specEl.textContent = d.spec;
+            if (repoEl) {
+                repoEl.textContent = d.repoText;
+                repoEl.href = d.repoUrl;
+            }
 
             pipeEl.innerHTML = d.steps.map((s, i) => `<span class="pipe-pill" data-i="${i}">${i + 1}. ${s}</span>`).join('');
             termEl.innerHTML = '';
@@ -202,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             d.traces.forEach((t, idx) => {
                 timers.push(setTimeout(() => {
+                    if (runId !== currentRunId) return;
                     pills.forEach((p, pi) => {
                         p.classList.toggle('done', pi < t.step);
                         p.classList.toggle('active', pi === t.step);
@@ -219,6 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (idx === d.traces.length - 1) {
                         timers.push(setTimeout(() => {
+                            if (runId !== currentRunId) return;
                             pills.forEach(p => { p.classList.remove('active'); p.classList.add('done'); });
                         }, 350));
                     }
@@ -229,25 +258,30 @@ document.addEventListener('DOMContentLoaded', () => {
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 labStarted = true;
-                tabs.forEach(t => t.classList.remove('active'));
+                tabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
                 tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
                 run(tab.dataset.mode);
             });
         });
 
-        if (replay) replay.addEventListener('click', () => run(mode));
+        if (replay) replay.addEventListener('click', () => { labStarted = true; run(mode); });
         window.addEventListener('start-lab', () => run(mode));
+        if (labStarted) run(mode);
     })();
 
     // ── Project Filters ──
     const filterBtns = document.querySelectorAll('#project-filters .filter-btn');
-    const projectCards = document.querySelectorAll('#projects-grid .paper-card, .cards-grid .paper-card[data-category]');
+    const projectCards = document.querySelectorAll('#view-work .cards-grid .paper-card[data-category]');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            const filter = btn.dataset.filter;
+            const filter = btn.dataset.filter || 'all';
             projectCards.forEach(card => {
                 const match = filter === 'all' || card.dataset.category === filter;
                 card.classList.toggle('hidden', !match);
@@ -269,29 +303,38 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── Contact Form (Draft Mailto) ──
     const form = document.getElementById('contact-form');
     if (form) {
+        const nameEl = document.getElementById('form-name');
+        const emailEl = document.getElementById('form-email');
+        const msgEl = document.getElementById('form-message');
+        const status = document.getElementById('form-status');
+
         form.addEventListener('submit', (e) => {
             e.preventDefault();
             form.querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
+            if (status) status.textContent = '';
+            if (!nameEl || !emailEl || !msgEl) return;
 
-            const name = document.getElementById('form-name').value.trim();
-            const email = document.getElementById('form-email').value.trim();
-            const msg = document.getElementById('form-message').value.trim();
-            const status = document.getElementById('form-status');
-            let bad = false;
+            const name = nameEl.value.trim();
+            const email = emailEl.value.trim();
+            const msg = msgEl.value.trim();
+            let firstInvalid = null;
 
-            if (!name) { document.getElementById('form-name').closest('.form-group').classList.add('error'); bad = true; }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('form-email').closest('.form-group').classList.add('error'); bad = true; }
-            if (!msg) { document.getElementById('form-message').closest('.form-group').classList.add('error'); bad = true; }
-            if (bad) return;
+            if (!name) { nameEl.closest('.form-group')?.classList.add('error'); firstInvalid = firstInvalid || nameEl; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailEl.closest('.form-group')?.classList.add('error'); firstInvalid = firstInvalid || emailEl; }
+            if (!msg) { msgEl.closest('.form-group')?.classList.add('error'); firstInvalid = firstInvalid || msgEl; }
+            if (firstInvalid) { firstInvalid.focus(); return; }
 
             const subject = encodeURIComponent(`Portfolio Note from ${name}`);
             const body = encodeURIComponent(`Hi Ashish,\n\n${msg}\n\nBest,\n${name} (${email})`);
-            status.textContent = 'Opening email draft for ashishpal2186@gmail.com...';
+            if (status) status.textContent = 'Opening email draft for ashishpal2186@gmail.com...';
             window.location.href = `mailto:ashishpal2186@gmail.com?subject=${subject}&body=${body}`;
         });
 
         form.querySelectorAll('input, textarea').forEach(el => {
-            el.addEventListener('input', () => el.closest('.form-group').classList.remove('error'));
+            el.addEventListener('input', () => {
+                el.closest('.form-group')?.classList.remove('error');
+                if (status) status.textContent = '';
+            });
         });
     }
 
@@ -314,6 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let active = true;
         let turn = 'X';
         let diff = 'easy';
+        let aiTimer = null;
         const scores = { X: 0, O: 0, D: 0 };
         const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
         const facts = [
@@ -327,31 +371,45 @@ document.addEventListener('DOMContentLoaded', () => {
             return wins.find(c => c.every(i => state[i] === p)) || null;
         }
 
+        function setStatus(text, icon) {
+            if (statusText) statusText.textContent = text;
+            if (statusIcon) statusIcon.textContent = icon;
+        }
+
         function reset() {
+            clearTimeout(aiTimer);
+            aiTimer = null;
             state.fill('');
             active = true;
             turn = 'X';
             cells.forEach(c => { c.textContent = ''; c.className = 'ttt-cell'; });
-            statusText.textContent = 'Your turn (X)';
-            statusIcon.textContent = '✏️';
-            factEl.textContent = facts[Math.floor(Math.random() * facts.length)];
+            setStatus('Your turn (X)', '✏️');
+            if (factEl) factEl.textContent = facts[Math.floor(Math.random() * facts.length)];
         }
 
         function move(i, p) {
+            if (!cells[i]) return;
             state[i] = p;
             cells[i].textContent = p;
             cells[i].classList.add(p.toLowerCase());
             const win = checkWin(p);
             if (win) {
                 active = false;
-                win.forEach(idx => cells[idx].classList.add('winner'));
-                if (p === 'X') { scores.X++; scoreX.textContent = scores.X; statusText.textContent = 'You won! 🎉'; statusIcon.textContent = '🏆'; }
-                else { scores.O++; scoreO.textContent = scores.O; statusText.textContent = 'AI wins! 🤖'; statusIcon.textContent = '😅'; }
+                win.forEach(idx => cells[idx]?.classList.add('winner'));
+                if (p === 'X') {
+                    scores.X++;
+                    if (scoreX) scoreX.textContent = scores.X;
+                    setStatus('You won! 🎉', '🏆');
+                } else {
+                    scores.O++;
+                    if (scoreO) scoreO.textContent = scores.O;
+                    setStatus('AI wins! 🤖', '😅');
+                }
             } else if (!state.includes('')) {
                 active = false;
-                scores.D++; scoreD.textContent = scores.D;
-                statusText.textContent = "It's a draw!";
-                statusIcon.textContent = '🤝';
+                scores.D++;
+                if (scoreD) scoreD.textContent = scores.D;
+                setStatus("It's a draw!", '🤝');
             }
         }
 
@@ -399,26 +457,32 @@ document.addEventListener('DOMContentLoaded', () => {
         diffBtns.forEach(b => b.addEventListener('click', () => {
             diffBtns.forEach(x => x.classList.remove('active'));
             b.classList.add('active');
-            diff = b.dataset.difficulty;
+            diff = b.dataset.difficulty || 'easy';
             reset();
         }));
 
         cells.forEach(c => c.addEventListener('click', () => {
             const i = parseInt(c.dataset.index, 10);
-            if (state[i] || !active || turn !== 'X') return;
+            if (Number.isNaN(i) || state[i] || !active || turn !== 'X') return;
             move(i, 'X');
             if (active) {
                 turn = 'O';
-                statusText.textContent = 'AI thinking...';
-                statusIcon.textContent = '🤔';
-                setTimeout(() => {
+                setStatus('AI thinking...', '🤔');
+                clearTimeout(aiTimer);
+                aiTimer = setTimeout(() => {
+                    aiTimer = null;
+                    if (!active || turn !== 'O') return;
                     const pick = aiPick();
                     if (pick !== -1) move(pick, 'O');
-                    if (active) { turn = 'X'; statusText.textContent = 'Your turn (X)'; statusIcon.textContent = '✏️'; }
+                    if (active) { turn = 'X'; setStatus('Your turn (X)', '✏️'); }
                 }, 320);
             }
         }));
 
-        resetBtn.addEventListener('click', reset);
+        if (resetBtn) resetBtn.addEventListener('click', reset);
     })();
+
+    // Route initial deep-link hash after all modules (including AI Lab & Notes) are initialized
+    handleHashRoute(window.location.hash);
+    window.addEventListener('hashchange', () => handleHashRoute(window.location.hash));
 });
