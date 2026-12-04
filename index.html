@@ -184,35 +184,30 @@
         <section class="view-panel" id="view-work" data-view-name="work" role="tabpanel" aria-labelledby="tab-work">
             <div class="container">
 
-                <!-- Interactive Agent & CP Workbench -->
+                <!-- How the Agent & CP Work — static summary -->
                 <div class="section-head" id="ai-lab">
-                    <span class="paper-tag">// Interactive Workbench</span>
+                    <span class="paper-tag">// How It Works</span>
                     <h2 class="section-title">Inside <code>ADVANCED-AI-AGENT</code> &amp; CP Flow</h2>
-                    <p class="section-sub">Tap a tab to trace the actual Python modules
-                        (<code>simple_python_ai.py</code>, <code>tools.py</code>, <code>rag.py</code>,
-                        <code>memory.py</code>, <code>chroma_simple.py</code>) and C++ contest solving.</p>
                 </div>
 
-                <div class="lab-box">
-                    <div class="lab-bar">
-                        <div class="lab-tabs" role="tablist" aria-label="Workbench scenarios">
-                            <button type="button" class="lab-tab active" role="tab" aria-selected="true"
-                                aria-controls="lab-terminal" data-mode="agent">🤖 Tool-Calling Loop</button>
-                            <button type="button" class="lab-tab" role="tab" aria-selected="false"
-                                aria-controls="lab-terminal" data-mode="rag">📚 rag.py + ChromaDB</button>
-                            <button type="button" class="lab-tab" role="tab" aria-selected="false"
-                                aria-controls="lab-terminal" data-mode="cp">⚡ C++ Contest Flow</button>
-                        </div>
-                        <button type="button" class="lab-replay" id="lab-replay">↻ Replay</button>
+                <div class="cards-grid cards-grid--3">
+                    <div class="paper-card">
+                        <h3>🤖 Tool-Calling Loop</h3>
+                        <p>Raw OpenAI-compatible Ollama streaming with <code>tc.index</code> fragment reassembly,
+                            a <code>MAX_STEPS = 5</code> guard, and atomic <code>os.replace()</code> memory persistence.</p>
                     </div>
-                    <div class="lab-steps" id="lab-pipeline"></div>
-                    <div class="lab-term" id="lab-terminal" aria-live="polite"></div>
-                    <div class="lab-foot">
-                        <span id="lab-spec">Modules: simple_python_ai.py · tools.py · memory.py · Ollama</span>
-                        <a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener"
-                            id="lab-repo-link">View on GitHub →</a>
+                    <div class="paper-card">
+                        <h3>📚 RAG Pipeline</h3>
+                        <p>Chunked docs embedded via <code>nomic-embed-text</code>, NumPy cosine similarity / ChromaDB
+                            HNSW, answers cited back to source files.</p>
+                    </div>
+                    <div class="paper-card">
+                        <h3>⚡ CP Workflow</h3>
+                        <p>Constraints → invariant → complexity → C++ STL. 400+ LeetCode, 1010 Codeforces max —
+                            same discipline behind both repos.</p>
                     </div>
                 </div>
+                <p class="section-sub lab-link-row"><a href="https://github.com/jipal5212-wq/ADVANCED-AI-AGENT" target="_blank" rel="noopener">View ADVANCED-AI-AGENT on GitHub →</a></p>
 
                 <!-- Projects Grid -->
                 <div class="section-head spaced-top" id="projects">
